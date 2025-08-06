@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于Mediapipe的手势识别系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.bootcdn.net/ajax/libs/daisyui/4.12.10/full.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-blue-600 mb-4">基于Mediapipe深度学习算法的手势识别系统</h1>
+            <p class="text-xl text-gray-600">Python + PyQt5 + Mediapipe 实现</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-blue-500"><i class="fas fa-info-circle mr-2"></i>项目介绍</h2>
+                <p class="mb-4">本项目基于Google开源的Mediapipe框架，利用其深度学习算法实现高精度的手势识别功能。系统支持图片、视频和摄像头三种输入方式，可实时检测并识别手部动作。</p>
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h3 class="font-bold text-lg mb-2">核心功能：</h3>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>支持图片、视频、摄像头三种输入方式</li>
+                        <li>可区分左右手，并显示手部坐标位置</li>
+                        <li>显示每只手的21个关键点</li>
+                        <li>可识别多种常见手势并显示结果</li>
+                        <li>实时检测速度快、识别精度高</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-green-500"><i class="fas fa-cogs mr-2"></i>技术原理</h2>
+                <p class="mb-4">Mediapipe是Google开源的多媒体处理框架，提供了一系列预训练好的模型和工具，用于处理视频、音频、姿势估计、手势识别等任务。</p>
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <h3 class="font-bold text-lg mb-2">手势识别基本原理：</h3>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>使用深度学习模型检测图像中的手部区域</li>
+                        <li>定位手部21个关键点的精确位置</li>
+                        <li>通过计算机视觉技术跟踪关键点</li>
+                        <li>根据关键点位置和动作识别手势类别</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-12">
+            <h2 class="text-2xl font-bold mb-6 text-purple-500"><i class="fas fa-hand-paper mr-2"></i>手部关键点说明</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <h3 class="font-bold mb-2">关键点分布：</h3>
+                    <p>手部共有21个关键点，分布在手腕、拇指、食指、中指、无名指和小指上。</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <h3 class="font-bold mb-2">关键点编号：</h3>
+                    <p>0: 手腕, 1-4: 拇指, 5-8: 食指, 9-12: 中指, 13-16: 无名指, 17-20: 小指</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <h3 class="font-bold mb-2">应用场景：</h3>
+                    <p>可用于人机交互、虚拟现实、手势控制、康复训练等领域。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold mb-4 text-center text-indigo-500"><i class="fas fa-image mr-2"></i>图片识别</h3>
+                <div class="flex justify-center mb-4">
+                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-48 h-48 flex items-center justify-center">
+                        <i class="fas fa-image text-4xl text-gray-400"></i>
+                    </div>
+                </div>
+                <p class="text-center">支持静态图片手势识别，可识别图片中的手部关键点和手势。</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold mb-4 text-center text-indigo-500"><i class="fas fa-video mr-2"></i>视频识别</h3>
+                <div class="flex justify-center mb-4">
+                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-48 h-48 flex items-center justify-center">
+                        <i class="fas fa-video text-4xl text-gray-400"></i>
+                    </div>
+                </div>
+                <p class="text-center">支持视频文件手势识别，可逐帧分析视频中的手势变化。</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold mb-4 text-center text-indigo-500"><i class="fas fa-camera mr-2"></i>摄像头识别</h3>
+                <div class="flex justify-center mb-4">
+                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-48 h-48 flex items-center justify-center">
+                        <i class="fas fa-camera text-4xl text-gray-400"></i>
+                    </div>
+                </div>
+                <p class="text-center">支持实时摄像头手势识别，可实时检测并显示手势识别结果。</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-12">
+            <h2 class="text-2xl font-bold mb-6 text-red-500"><i class="fas fa-code mr-2"></i>核心代码示例</h2>
+            <pre class="bg-gray-800 text-green-400 p-4 rounded-lg overflow-x-auto">
+<code>
+import cv2
+import mediapipe as mp
+
+# 初始化Mediapipe手部检测模块
+mp_hands = mp.solutions.hands
+hands = mp_hands.Hands()
+mp_drawing = mp.solutions.drawing_utils
+
+# 打开摄像头
+cap = cv2.VideoCapture(0)
+
+while True:
+    ret, frame = cap.read()
+    if not ret:
+        break
+        
+    # 转换颜色空间
+    image = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    
+    # 手势识别
+    results = hands.process(image)
+    
+    # 处理识别结果
+    if results.multi_hand_landmarks:
+        for hand_landmarks in results.multi_hand_landmarks:
+            # 绘制手部关键点
+            mp_drawing.draw_landmarks(
+                frame, hand_landmarks, mp_hands.HAND_CONNECTIONS)
+    
+    # 显示结果
+    cv2.imshow('Gesture Recognition', frame)
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+</code></pre>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-4 text-yellow-500"><i class="fas fa-download mr-2"></i>项目特点</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <i class="fas fa-bolt text-yellow-500 text-xl mt-1 mr-3"></i>
+                        <div>
+                            <h3 class="font-bold text-lg">高性能</h3>
+                            <p>基于Mediapipe深度学习模型，识别速度快，准确率高</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-user-friends text-yellow-500 text-xl mt-1 mr-3"></i>
+                        <div>
+                            <h3 class="font-bold text-lg">多手势支持</h3>
+                            <p>可识别数字手势、常见手势指令等多种手势类型</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <i class="fas fa-desktop text-yellow-500 text-xl mt-1 mr-3"></i>
+                        <div>
+                            <h3 class="font-bold text-lg">友好界面</h3>
+                            <p>基于PyQt5开发的图形用户界面，操作简单直观</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-code text-yellow-500 text-xl mt-1 mr-3"></i>
+                        <div>
+                            <h3 class="font-bold text-lg">完整源码</h3>
+                            <p>提供完整的Python源代码和详细注释，便于学习和二次开发</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12 pt-8 border-t">
+            <p class="text-gray-600">本文来源：<a href="https://blog.csdn.net/qq_42589613/article/details/131652619" class="text-blue-500 hover:underline" target="_blank">基于Mediapipe深度学习算法的手势识别系统【含python源码+PyqtUI界面+原理详解】</a></p>
+            <p class="text-gray-500 mt-2">© 2025 手势识别系统演示</p>
+        </div>
+    </div>
+</body>
+</html>

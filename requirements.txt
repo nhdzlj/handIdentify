@@ -1,0 +1,6 @@
+pytest 
+# Add your dependencies here 
+mediapipe==0.10.11
+opencv-python==4.8.1.78
+PyQt5==5.15.10
+numpy==1.24.3

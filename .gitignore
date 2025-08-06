@@ -1,0 +1,62 @@
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment - exclude all virtual environment directories
+venv/
+ENV/
+env/
+.venv/
+virtualenv/
+
+# Specifically exclude large files that exceed GitHub limits
+venv/Lib/site-packages/cv2/cv2.pyd
+venv/Lib/site-packages/mediapipe/python/opencv_world3410.dll
+venv/Lib/site-packages/jaxlib/xla_extension.pyd
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Media files that might be large
+*.mp4
+*.mov
+*.avi
+*.mkv
